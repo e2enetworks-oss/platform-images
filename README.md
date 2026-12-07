@@ -23,7 +23,8 @@ FROM ghcr.io/e2enetworks-oss/rust:1.100.1-a1b2c3d
 |---|---|---|---|
 | `ghcr.io/e2enetworks-oss/python` | `python:3.11-<sha7>` | `python:3.11-latest` | Python, uv, pipenv, Ansible, Ruff, Pyright, Semgrep, pytest |
 | `ghcr.io/e2enetworks-oss/python` | `python:3.12-<sha7>` | `python:3.12-latest` | Python 3.12, Python CI tools, native build headers, and an e2e-gpu compatibility wheelhouse |
-| `ghcr.io/e2enetworks-oss/python` | `python:3.14-<sha7>` | `python:3.14-latest` | Python 3.14 and the Python CI tools |
+| `ghcr.io/e2enetworks-oss/python` | `python:3.14-<sha7>` | `python:3.14-latest` | Python 3.14, Python CI tools, native build headers, and an e2e-gpu compatibility wheelhouse |
+| `ghcr.io/e2enetworks-oss/python` | `python:3.14-distroless-<sha7>` | `python:3.14-distroless-latest` | Runtime base, not CI: Python 3.14 on distroless Debian 13, no shell or package manager, non-root (65532), MySQL client library |
 | `ghcr.io/e2enetworks-oss/rust` | `rust:1.100.1-<sha7>` | `rust:latest` | Rust, cargo-chef, grcov, sccache, cargo-audit, protobuf |
 | `ghcr.io/e2enetworks-oss/helm-vector` | `helm-vector:<sha7>` | `helm-vector:latest` | Helm, Vector, Bash, curl, OpenSSL |
 | `ghcr.io/e2enetworks-oss/bun` | `bun:1.4-<sha7>` | `bun:1.4-latest` | Bun 1.4, Git, SSH, curl, Make |
@@ -53,6 +54,17 @@ The wheelhouse is built and smoke-tested independently on `linux/amd64` and
 The `django-safedelete==0.3.2` wheel carries a narrow Django 4.2 import patch.
 It intentionally preserves the package's Boolean `deleted` field and legacy
 `safedelete_mixin_factory` API used by e2e-gpu.
+
+### Python 3.14 distroless runtime
+
+`python:3.14-distroless` is a base for **running** Python services, not for CI.
+It is Google's `distroless/cc-debian13:nonroot` with Python 3.14 from the
+official `python:3.14-slim-trixie` image and the few shared libraries Python
+and `mysqlclient` need. It has:
+
+- no shell, no package manager and no pip, so someone who gets into a running
+  container has no tools to work with;
+- the distroless `nonroot` user (uid/gid 65532) as its default user.
 
 ## CI
 
