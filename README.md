@@ -2,7 +2,7 @@
 
 [![Build & Publish](https://github.com/e2enetworks-oss/platform-images/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/e2enetworks-oss/platform-images/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Platforms](https://img.shields.io/badge/platforms-linux%2Famd64%20%C2%B7%20linux%2Farm64-lightgrey.svg)](#consume-an-image)
+[![Platforms](https://img.shields.io/badge/platforms-linux%2Famd64%20%C2%B7%20linux%2Farm64-blue.svg)](#consume-an-image)
 
 [![rust](https://img.shields.io/badge/rust-1.100.1-orange.svg)](#images)
 [![bun](https://img.shields.io/badge/bun-1.4.5-black.svg)](#images)
