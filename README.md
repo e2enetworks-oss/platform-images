@@ -6,7 +6,7 @@
 
 [![rust](https://img.shields.io/badge/rust-1.100.1-orange.svg)](#images)
 [![bun](https://img.shields.io/badge/bun-1.4.5-black.svg)](#images)
-[![python](https://img.shields.io/badge/python-3.11%20%C2%B7%203.12%20%C2%B7%203.14-blue.svg)](#images)
+[![python](https://img.shields.io/badge/python-3.14-blue.svg)](#images)
 
 CI base images for E2E Networks, published to GitHub Container Registry (GHCR)
 under `ghcr.io/e2enetworks-oss/`. Every image is public and built for
