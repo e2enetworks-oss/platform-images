@@ -21,34 +21,18 @@ Each image has a moving `latest` tag and an immutable `<sha7>` tag.
 FROM ghcr.io/e2enetworks-oss/python:3.14-<sha7>
 ```
 
-To pin an image, replace `latest` with its `<sha7>`:
-
-| Local development (moves) | CI and `FROM` (never changes) |
-|---|---|
-| `python:3.14-latest` | `python:3.14-<sha7>` |
-| `bun:1.4-latest` | `bun:1.4-<sha7>` |
-| `helm-vector:latest` | `helm-vector:<sha7>` |
-| `rust:latest` | `rust:1.100.1-<sha7>`. Rust adds its version, from `rust/VERSION` |
-
-- **Find `<sha7>`** on the image's package page, linked from [Images](#images).
-  The version tagged `latest` also carries its `<sha7>` tag. It is the commit
-  that last published that image, so it differs from image to image.
-- **No login:** the images are public.
-- **No `--platform`:** Docker pulls the `amd64` or `arm64` variant that matches
-  the host.
-
 ## Images
 
 | Image | Latest | Includes |
 |---|---|---|
-| Python 3.14 | [`python:3.14-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/python) | Python 3.14, uv, Ansible, Ruff, Pyright, Semgrep, pytest, native build headers, e2e-gpu wheels in `/opt/wheels` |
-| Rust | [`rust:latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/rust) | Rust, cargo-chef, grcov, sccache, cargo-audit, protobuf |
-| Bun + Playwright | [`bun-playwright:1.4-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/bun-playwright) | Bun 1.4.5, Playwright 1.63.0 with Chromium, oxlint 1.96.0, Node, Git, SSH, curl, Make |
-| Bun | [`bun:1.4-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/bun) | Bun 1.4.5, Git, SSH, curl, Make |
-| Helm + Vector | [`helm-vector:latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/helm-vector) | Helm, Vector, Bash, curl, OpenSSL |
-| Python 3.11 | [`python:3.11-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/python) | Python 3.11, uv, pipenv, Ansible, Ruff, Pyright, Semgrep, pytest |
-| Python 3.12 | [`python:3.12-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/python) | Python 3.12, uv, pipenv, Ansible, Ruff, Pyright, Semgrep, pytest, native build headers, e2e-gpu wheels in `/opt/wheels` |
-| Python 3.14 distroless | [`python:3.14-distroless-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/python) | Runtime base, not for CI: Python 3.14 on distroless Debian 13, no shell or package manager, non-root (uid 65532) |
+| Python 3.14 | [`ghcr.io/e2enetworks-oss/python:3.14-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/python) | Python 3.14, uv, Ansible, Ruff, Pyright, Semgrep, pytest, native build headers, e2e-gpu wheels in `/opt/wheels` |
+| Rust | [`ghcr.io/e2enetworks-oss/rust:latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/rust) | Rust, cargo-chef, grcov, sccache, cargo-audit, protobuf |
+| Bun + Playwright | [`ghcr.io/e2enetworks-oss/bun-playwright:1.4-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/bun-playwright) | Bun 1.4.5, Playwright 1.63.0 with Chromium, oxlint 1.96.0, Node, Git, SSH, curl, Make |
+| Bun | [`ghcr.io/e2enetworks-oss/bun:1.4-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/bun) | Bun 1.4.5, Git, SSH, curl, Make |
+| Helm + Vector | [`ghcr.io/e2enetworks-oss/helm-vector:latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/helm-vector) | Helm, Vector, Bash, curl, OpenSSL |
+| Python 3.11 | [`ghcr.io/e2enetworks-oss/python:3.11-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/python) | Python 3.11, uv, pipenv, Ansible, Ruff, Pyright, Semgrep, pytest |
+| Python 3.12 | [`ghcr.io/e2enetworks-oss/python:3.12-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/python) | Python 3.12, uv, pipenv, Ansible, Ruff, Pyright, Semgrep, pytest, native build headers, e2e-gpu wheels in `/opt/wheels` |
+| Python 3.14 distroless | [`ghcr.io/e2enetworks-oss/python:3.14-distroless-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/python) | Runtime base, not for CI: Python 3.14 on distroless Debian 13, no shell or package manager, non-root (uid 65532) |
 
 ### How to publish
 
