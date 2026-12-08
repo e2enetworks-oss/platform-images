@@ -44,7 +44,7 @@ To pin an image, replace `latest` with its `<sha7>`:
 | Python 3.14 | [`python:3.14-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/python) | Python 3.14, uv, Ansible, Ruff, Pyright, Semgrep, pytest, native build headers, e2e-gpu wheels in `/opt/wheels` |
 | Rust | [`rust:latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/rust) | Rust, cargo-chef, grcov, sccache, cargo-audit, protobuf |
 | Bun + Playwright | [`bun-playwright:1.4-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/bun-playwright) | Bun 1.4.5, Playwright 1.63.0 with Chromium, oxlint 1.96.0, Node, Git, SSH, curl, Make |
-| Bun | [`bun:1.4-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/bun) | Bun 1.4, Git, SSH, curl, Make |
+| Bun | [`bun:1.4-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/bun) | Bun 1.4.5, Git, SSH, curl, Make |
 | Helm + Vector | [`helm-vector:latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/helm-vector) | Helm, Vector, Bash, curl, OpenSSL |
 | Python 3.11 | [`python:3.11-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/python) | Python 3.11, uv, pipenv, Ansible, Ruff, Pyright, Semgrep, pytest |
 | Python 3.12 | [`python:3.12-latest`](https://github.com/e2enetworks-oss/platform-images/pkgs/container/python) | Python 3.12, uv, pipenv, Ansible, Ruff, Pyright, Semgrep, pytest, native build headers, e2e-gpu wheels in `/opt/wheels` |
