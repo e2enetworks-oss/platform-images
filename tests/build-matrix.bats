@@ -262,6 +262,17 @@ setup() {
   [ "$count" -eq "$(printf '%s\n' "$IMAGES" | wc -l | tr -d ' ')" ]
 }
 
+# Catches: a key containing ".", the separator in build.yml's digest artifact
+# names (digests-<key>.<arch>). With one, the merge job's digests-<key>.* would
+# match a sibling key's artifacts and refuse to publish. This happened when the
+# separator was "-": python_3_14 picked up python_3_14-distroless's digests.
+@test "should never put a dot in a key, since it separates key from arch" {
+  run bash -c "printf '%s\n' \"\$IMAGES\" | '$SCRIPT' keys"
+  [ "$status" -eq 0 ]
+  [ -n "$output" ]
+  [[ "$output" != *.* ]]
+}
+
 # ── make targets changed in this diff ────────────────────────────────────
 
 @test "should print every image directory one per line from make list-dirs" {
